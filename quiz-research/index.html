@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书付费测试｜何时走热，还能热多久？</title>
+<style>
+:root{--ink:#14293a;--mid:#516778;--line:#dae4e9;--green:#00776b;--blue:#425fc5;--amber:#ae5623;--bg:#f3f7f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1110px,94%);margin:auto}
+nav, .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+nav{padding:20px 0;font-size:14px}
+nav b{display:flex;align-items:center;gap:10px}
+nav b:before{content:"";display:block;width:27px;height:20px;background:linear-gradient(to right,var(--green) 23%,transparent 23% 36%,var(--green) 36% 60%,transparent 60% 73%,var(--green) 73%);clip-path:polygon(0 51%,36% 51%,36% 30%,73% 30%,73% 0,100% 0,100% 100%,0 100%)}
+a{color:#2957ab;text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{margin-left:20px;text-decoration:none;color:var(--mid)}
+a:hover{color:var(--green);text-decoration:underline}
+header{padding:32px 38px 30px;border-radius:22px;background:#103446;color:white}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.35vw,42px);line-height:1.32;letter-spacing:-.03em;font-weight:750}
+header small{color:#bbd4dc}
+header .row{margin-bottom:23px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+header .twocol{padding-top:20px;border-top:1px solid #46616c}
+header h3{font-size:21px;color:#93efcf;margin:3px 0 6px}
+header p{color:#e1ecf1;line-height:1.7}
+header b{font-size:14px;color:#c6dbe3}
+h2{font-size:clamp(23px,2.45vw,30px);line-height:1.45;margin:5px 0 10px;letter-spacing:-.02em}
+h3{font-size:19px;line-height:1.55;margin-bottom:8px}
+section{margin-top:36px}
+.kicker{font-size:14px;color:var(--green);font-weight:700;letter-spacing:.06em}
+.panel,details{background:white;border:1px solid var(--line);border-radius:17px;padding:24px 28px;margin:16px 0}
+small,.note,footer{font-size:14px;color:var(--mid);line-height:1.65}
+p+p,.note{margin-top:10px}
+#history>.panel{padding:22px 24px 18px}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{border:1px solid #cbd9df;background:white;padding:7px 12px;font-size:14px;border-radius:9px;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2865cd;outline-offset:2px}
+.scroll{overflow-x:auto}
+#graph{display:grid;grid-template-columns:94px repeat(22,minmax(34px,1fr));min-width:882px;margin:18px 0 6px;position:relative}
+.axis,.col{display:grid;grid-template-rows:24px 126px 83px 83px 29px;gap:5px}
+.axis{position:sticky;left:0;background:white;z-index:2;font-size:14px;font-weight:600}
+.axis>*{display:flex;align-items:center}
+.axis small{font-size:12px;font-weight:400}
+.col{padding:0;background:white;border:0;min-width:0;position:relative;font:12px/1.35 Arial,"Microsoft YaHei",sans-serif;border-radius:6px}
+.col.y{border-left:1px dashed #b6c7ce}
+.col.new{background:#f0f7f6}
+.col:hover,.col.chosen{background:#e3eff5;box-shadow:inset 0 0 0 1px #93b3c8}
+.col:focus-visible{outline-offset:-2px}
+.col>span{display:flex;align-items:center;justify-content:center;color:var(--mid)}
+.col>span:first-child{font-weight:bold;color:#1c5264}
+.cell{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid var(--line);padding:0 1px;background:linear-gradient(transparent 49.4%,#e6edf0 49.4% 50%,transparent 50%)}
+.cell i{background:var(--green);border-radius:4px 4px 0 0;width:63%;display:block}
+.cell:nth-child(3) i{background:var(--blue)}
+.cell:nth-child(4) i{background:#db8954}
+.cell strong{font-size:13px;font-weight:600;padding-bottom:3px}
+.col:last-child i{background-image:repeating-linear-gradient(120deg,transparent 0 4px,#ffffff61 4px 6px)}
+#month{border-top:1px solid var(--line);padding:14px 0 0;min-height:82px}
+#month div{font-size:14px;color:var(--mid);margin-top:4px}
+#month b{font-size:16px}
+.insight{padding:15px 19px;margin:16px 0 0;background:#e4f3ef;border-radius:10px;color:#114a46}
+summary{cursor:pointer;font-weight:650}
+details{padding:16px 22px}
+details[open] summary{margin-bottom:12px}
+details p,li{font-size:15px}
+ul{padding-left:20px;margin:10px 0 0}
+li+li{margin-top:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px;line-height:1.45}
+th,td{text-align:right;padding:10px 13px;border-bottom:1px solid #e7edf0}
+th:first-child{text-align:left}
+thead th{font-size:14px;background:#eff4f8;color:#43596c}
+tbody th{font-weight:500}
+tbody tr:last-child>*{border:0}
+td:last-child{font-weight:700}
+tbody tr:hover{background:#f4faf9}
+.up{color:#007564}.down{color:#ac4d25}.flat{color:var(--mid)}
+.metric{font:700 34px/1.4 Arial,sans-serif;letter-spacing:-1px;margin:2px 0 8px;color:var(--green)}
+.metric small{font-size:16px;letter-spacing:0;color:inherit}
+.meter{height:11px;display:flex;border-radius:6px;overflow:hidden;background:#cfdee6;margin:16px 0 6px}
+.meter i{width:89.634%;background:var(--green)}
+.sales{padding:18px 0;border-top:1px solid var(--line);margin-top:16px}
+.sales p{font-size:15px}
+.subtle{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+footer{margin:32px 0;padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){
+main,nav{width:93%}nav{padding:12px 0;gap:5px}nav a{margin:0 16px 0 0}
+header,.panel,#history>.panel{padding:19px 16px}header .row{margin-bottom:12px}header h3{font-size:19px}
+.twocol{grid-template-columns:1fr;gap:18px}body{font-size:15px}
+section{margin-top:26px}th,td{font-size:13px;padding:9px}
+.axis{box-shadow:3px 0 5px -3px #9caeb8}#graph{grid-template-columns:72px repeat(22,38px);min-width:908px}
+details{padding:13px}#month{min-height:108px}.metric{font-size:29px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:white;font-size:13px}*{print-color-adjust:exact}main{width:100%}nav,select,footer{display:none}.scroll{overflow:visible}.panel,header,details{break-inside:avoid;padding:14px}section{margin-top:16px}.col strong{font-size:11px}#graph{min-width:0;grid-template-columns:80px repeat(22,1fr)}}
+</style></head>
+<body><nav><b>小红书研究　/　付费网页测试</b><div><a href="#history">历史时间线</a><a href="#recent">近期判断</a><a href="#sales">销售总量</a><a href="#methods">研究方法</a></div></nav>
+<main>
+<header>
+<div class="row"><h1>付费测试何时走热，还能热多久？</h1><small>资料截至 2026 年 12 月 20 日</small></div>
+<div class="twocol">
+<div><b>什么时候开始火？</b><h3>2025 年底初现高峰，2026 年末扩散更广</h3><p>2025 年秋已有低价销售记录。样本发帖量在年底冲高，次年上半年回落，下半年再度上升。2026 年 11 月的帖数、作者数和主题数都超过去年 12 月。</p></div>
+<div><b>还能火多久？</b><h3>兴趣随时间转移，长期销量难判断</h3><p>近三个月的搜索词走势有明显差异。可以跟随用户兴趣小规模换题，用实际付款判断是否继续投入。缺少连续月销量，无法可靠估计还能热几个月。</p></div>
+</div></header>
+<section id="history">
+<div class="kicker">历史时间线　·　2025 年 3 月至 2026 年 12 月</div>
+<h2>第二次高峰的关键变化，是参与的人更多了</h2>
+<p>2025 年 12 月，7 个账号发了 273 篇相关帖。到 2026 年 11 月，25 个账号发了 312 篇，可识别的主题也从 9 种增至 12 种。<b>样本里更广泛的集中发布出现在 2026 年第四季度。</b></p>
+<div class="panel">
+<div class="row"><b id="charttitle">每月收录的相关笔记、作者与主题</b><select id="topic" aria-label="切换发帖量的主题"><option value="">全部主题</option></select></div>
+<div class="scroll" id="frame"><div id="graph" aria-label="按月比较笔记、作者和主题，点选月份查看内容"></div></div>
+<small>点击月份看明细。三行各用独立刻度，按月横向比较。缺表示未收录，斜纹表示 12 月仅到 20 日。</small>
+<div id="month" aria-live="polite"></div>
+</div>
+<div class="twocol">
+<div><h3>2025 年秋冬，先有卖家密集推广</h3><p>10 至 12 月收录量从 11 篇增至 98 篇、273 篇。12 月有 261 篇来自同一账号。那时已经有人在密集经营，但很难由此断定全平台都火了。</p></div>
+<div><h3>2026 年下半年，选题范围扩大</h3><p>上半年有记录的月份最多 55 篇，6 月缺数据。7 月回到 132 篇，之后有起伏。到 12 月 20 日已收录 332 篇，来自 51 个作者，涵盖 20 种主题。这是样本中题目最丰富的一段。</p></div>
+</div>
+<div class="insight"><b>怎么理解这两个高峰？</b> 如果看密集推广，可以追到 2025 年底。如果看多账号、多主题同时活跃，2026 年末的证据更强。后期检索覆盖也更广，作者增加可能反映更多人看到了机会，单凭这些记录还无法确认有多少新卖家入场。</div>
+<details><summary>查看早期原帖与销售线索</summary>
+<ul><li>2025 年 3 月 21 日，<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/67dd392f0000000007036022">历史人物测试帖 ↗</a>提到 24 道题和测试入口，未见价格。</li>
+<li>10 月 7 日，<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/68e518ab0000000007017f39">情绪量表帖 ↗</a>标价 0.98 元。11 月 8 日，<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/690f074600000000070314f9">心理探索小馆 ↗</a>及<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/690f2b1d0000000005033c77">身心疗愈心晴成长站 ↗</a>列出多个测试入口，写明拍单后自动发货。</li>
+<li>2026 年 2 月，<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/69883838000000001a02eead">城市测试体验帖 ↗</a>提到花 2 元测城市。7 月的<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6a5179c9000000002200b28c">历史人物测试 ↗</a>写了 4.99 元，到 12 月仍有<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6b235b19000000002a00dbe7">跨年测试 ↗</a>说明下单发链接。</li></ul>
+<p class="note">日期取自笔记发布时间。当前可见正文可能曾编辑，累计点赞和已售数无法还原发布当月的热度。2025 年缺同期搜索及销售数据。</p>
+</details></section>
+<section id="recent">
+<div class="kicker">最近三个月　·　2026 年 10 月至 12 月</div>
+<h2>用户对不同测试的兴趣正在改变</h2>
+<p>比较 10、11、12 月各自前 18 天的搜索指数。人格、心理年龄持续上升，城市、历史人物和天赋在最近一个月回落。同一时期，各主题的关注方向并不一致。</p>
+<div class="panel"><h3>从近期搜索选择值得试的题目</h3>
+<p>12 月与 11 月同期相比，12 个词里有 3 个上升超过 1%，7 个下降超过 1%，另 2 个变化在 1% 以内。这组词显示用户兴趣在转移，不能直接推算付费测试的整体需求。</p>
+<div class="scroll" style="margin-top:16px"><table><thead><tr><th>搜索词</th><th>10 月</th><th>11 月</th><th>12 月</th><th>较 11 月</th></tr></thead><tbody><tr><th scope="row">人格测试</th><td>1,815.8</td><td>2,535.9</td><td>3,262.9</td><td><span class="up">+28.7%</span></td></tr><tr><th scope="row">心理年龄测试</th><td>325.8</td><td>375.7</td><td>450.3</td><td><span class="up">+19.9%</span></td></tr><tr><th scope="row">城市测试</th><td>106.6</td><td>154.5</td><td>130.6</td><td><span class="down">-15.5%</span></td></tr><tr><th scope="row">历史人物测试</th><td>304.1</td><td>312.9</td><td>262.9</td><td><span class="down">-16.0%</span></td></tr><tr><th scope="row">天赋测试</th><td>477.8</td><td>365.3</td><td>340.8</td><td><span class="down">-6.7%</span></td></tr></tbody></table></div>
+<p class="note">表中为各词日均搜索指数，只比较同一个词随时间的变化。1% 用于区分小幅波动，未作显著性检验。</p>
+<div class="insight"><b>选题建议</b>　城市匹配在 12 月以 79 篇居首，但“城市测试”的搜索指数已比 11 月同期低约 15%。人格和心理年龄连续两个月上升，适合优先试新题。保留相同价格和入口，对比每百次商品点击带来的付款数，再决定哪些题继续推。</div>
+<details><summary>查看全部 12 个搜索词</summary><div class="scroll"><table><thead><tr><th>搜索词</th><th>10 月</th><th>11 月</th><th>12 月</th><th>较 11 月</th></tr></thead><tbody><tr><th scope="row">人格测试</th><td>1,815.8</td><td>2,535.9</td><td>3,262.9</td><td><span class="up">+28.7%</span></td></tr><tr><th scope="row">黑暗人格测试</th><td>33.9</td><td>33.2</td><td>39.9</td><td><span class="up">+20.4%</span></td></tr><tr><th scope="row">心理年龄测试</th><td>325.8</td><td>375.7</td><td>450.3</td><td><span class="up">+19.9%</span></td></tr><tr><th scope="row">动物塑测试</th><td>98.3</td><td>136.6</td><td>136.6</td><td><span class="flat">≈ 0%</span></td></tr><tr><th scope="row">MBTI</th><td>5,999.1</td><td>6,142.2</td><td>6,087.6</td><td><span class="flat">-0.9%</span></td></tr><tr><th scope="row">天赋测试</th><td>477.8</td><td>365.3</td><td>340.8</td><td><span class="down">-6.7%</span></td></tr><tr><th scope="row">趣味测试</th><td>230.8</td><td>408.2</td><td>346.4</td><td><span class="down">-15.1%</span></td></tr><tr><th scope="row">城市测试</th><td>106.6</td><td>154.5</td><td>130.6</td><td><span class="down">-15.5%</span></td></tr><tr><th scope="row">历史人物测试</th><td>304.1</td><td>312.9</td><td>262.9</td><td><span class="down">-16.0%</span></td></tr><tr><th scope="row">测试链接</th><td>121.0</td><td>248.4</td><td>186.9</td><td><span class="down">-24.8%</span></td></tr><tr><th scope="row">恋爱测试</th><td>254.3</td><td>195.5</td><td>135.8</td><td><span class="down">-30.5%</span></td></tr><tr><th scope="row">心理测试</th><td>2,836.4</td><td>3,111.8</td><td>1,925.7</td><td><span class="down">-38.1%</span></td></tr></tbody></table></div>
+<p class="note">有些词还包含免费测试、科普和卖家找工具的需求。词义重叠，涨跌词数只能说明这组词的变化，无法计算全市场增长率。</p></details></div>
+</section>
+<section id="sales">
+<div class="kicker">销售总量　·　截至 2026 年 12 月 20 日</div>
+<h2>过去有销售规模，近期总销量的方向仍然未知</h2>
+<p>判断热度能否延续，最有用的是同一批商品每月新增多少销量。现有商品记录集中在 12 月 19—20 日，缺少 10 月、11 月和 12 月初的可比快照。</p>
+<div class="panel">
+<div class="twocol">
+<div><h3>152 件候选商品累计已售展示</h3><div class="metric"><small>至少　</small>408,109</div>
+<p>每个商品只取最后一次记录。140 件有明确整数，合计 41,109。另 12 件只显示“万+”，按显示下限合计 367,000。</p><p class="note">商品上架时间不同，部分标题含模板、教案或资料包。这个合计描述候选商品历来显示的已售规模，无法换算为近三个月的付费网页订单。</p></div>
+<div><h3>10 件可精确对比商品的已售增量</h3><div class="metric">+164 <small>　2,918 → 3,082</small></div>
+<p>纳入所有跨日有整数记录的测试相关商品。4 件上升，6 件显示不变。各商品两次记录相隔约 13—23 小时。</p><div class="meter" aria-label="城市 CP 占增量 89.6%，其余商品占 10.4%"><i></i></div>
+<div class="row"><small>城市 CP　+147（89.6%）</small><small>其余 9 件　+17</small></div></div></div>
+<p class="subtle"><b>近九成增量集中在一件商品。</b> 这批数据说明近期仍有个别商品表现突出，尚不足以判断多数卖家都卖得更好。两组统计范围不同，不能用 164 除以 408,109 计算增速。</p>
+<details><summary>核对合计范围与全部 10 件商品</summary>
+<p>累计数从 153 件候选商品中剔除一件用途不明的虚构角色测试。增量另从全部保存的跨日记录筛选，19 件中有 14 件与人相关测试有关，其中 4 件含下限展示，无法精确求差。</p>
+<div class="scroll"><table><thead><tr><th>店铺</th><th>19 日首次</th><th>20 日末次</th><th>增量</th><th>间隔</th></tr></thead><tbody><tr><th scope="row">Chim Chim师姐的店</th><td>1258</td><td>1405</td><td>+147</td><td>17.6 小时</td></tr><tr><th scope="row">小贺乐呵呵的店</th><td>557</td><td>572</td><td>+15</td><td>22.8 小时</td></tr><tr><th scope="row">Sara人格研究所的店</th><td>316</td><td>317</td><td>+1</td><td>18.5 小时</td></tr><tr><th scope="row">黑喵观心阁的店</th><td>30</td><td>31</td><td>+1</td><td>22.8 小时</td></tr><tr><th scope="row">这样的情况多久了的店</th><td>103</td><td>103</td><td>0</td><td>18.5 小时</td></tr><tr><th scope="row">鑫蕴肆总搞钱日记的店</th><td>10</td><td>10</td><td>0</td><td>17.6 小时</td></tr><tr><th scope="row">桐溪心理scl90的店</th><td>382</td><td>382</td><td>0</td><td>22.8 小时</td></tr><tr><th scope="row">知知心晴疗愈的店</th><td>1</td><td>1</td><td>0</td><td>12.9 小时</td></tr><tr><th scope="row">兜兜猫贴贴社的店</th><td>255</td><td>255</td><td>0</td><td>12.9 小时</td></tr><tr><th scope="row">Magey的店</th><td>6</td><td>6</td><td>0</td><td>22.8 小时</td></tr></tbody></table></div>
+<p class="note">若统一用 19 日最后一次记录为起点，合计从 2,924 增至 3,082，增加 158。公开计数可能延迟，未核实退款、履约或新帖带来的订单。无法按天数外推月销量。</p></details></div>
+</section>
+<section id="methods">
+<div class="kicker">综合判断</div>
+<h2>值得继续试，但要让成交决定投入</h2>
+<p>截至 2026 年 12 月，内容活跃度处于样本高位，用户关注的题目在轮换。短期可以测试新主题。要把判断提升到“整个品类还能持续增长”，需要看到多个主题、多个卖家的新增成交在可比月份里持续增加。这一项目前缺证据。</p>
+<details><summary>我们怎么找样本、统计主题、核对销售？</summary>
+<p><b>研究范围</b>　只看小红书。目标是个人或小型卖家把读者从笔记引到商品页，购买后在线答题、获得个人结果。通过 DataXAPI 查笔记、账号、主页、商品、评价和蒲公英搜索指数。未实际下单核验。</p>
+<p><b>扩展搜索</b>　从历史人物、城市、天赋三个例子和最初 11 个账号出发，搜“测试链接 自动发货”“趣味测试 下单”“人格测试 解锁结果”，也搜“测试小屋”“测评馆”等名称。从商品和多主题卖家主页反查其他选题，保留新题目。两批广搜约九成账号此前未登记，无法认定已搜全。</p>
+<p><b>身份和商品</b>　按各自 ID 区分 359 个账号线索、116 家候选店铺和 153 件候选商品。取得 67 个账号简介。按已售展示高、中、低各抽 8 店，22 店找到唯一同名账号。仅凭同名、同主题无法确认笔记挂载了哪件商品。<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6b183b0e000000000902fff7">九九测试 ↗</a>写明下单、自动发链接、浏览器作答。<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6b1d9ff3000000001400dcf3">深夜信箱的一篇互动帖 ↗</a>已在笔记内给出题目和结果，单列为免费体验。</p>
+<p><b>历史统计</b>　笔记 ID 去重后有 1,576 篇候选，含待核验、体验及背景内容。去掉 3 篇更早的背景记录，图中 1,573 篇按北京时间归月，作者按账号 ID 计数。10 个账号翻到公开列表末页，818 篇可见笔记中有 409 篇候选，用于同天数对照。删除、隐藏记录无法恢复。</p>
+<p><b>主题和搜索</b>　商品及笔记共归出 8 类 31 个子题。图中有 27 个子题在笔记中出现，175 篇主题未明确的候选只计帖量和作者。一帖可涉及多个主题。12 个搜索词各有 91 天记录，只有 7 个子题有专门主词。为使三个月的比较时长相同，取各自前 18 日的指数均值，环比按未舍入值计算。</p>
+<p><b>销售核对</b>　以商品 ID 和请求记录去重，排除缓存重放，只对同一商品的可比整数求差。历史转述的销量没有相同商品 ID 和可靠快照日期，无法还原当月成交。</p>
+</details>
+<details><summary>补充观察　有人为什么愿意付费？</summary><p>从体验帖和商品首屏评价选取 12 条材料，区分购买前的好奇、价格和朋友推荐，以及答题后得到的自我解释与选择参考。也有人<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6ab62eeb0000000014031996">付费后失望 ↗</a>，或<a target="_blank" rel="noreferrer" href="https://www.xiaohongshu.com/explore/6b19ad29000000001203b3d9">改用免费 AI ↗</a>。材料为非随机自述，未用来估算购买比例或预测热度。</p></details>
+</section>
+<footer class="row">仅限小红书公开样本　·　数据截止 2026.12.20<a href="#">返回结论 ↑</a></footer>
+</main>
+<script>
+const hist=[{"m": "2025-03", "n": 1, "a": 1, "t": 1, "repeat": 0, "top": 1, "topics": {"历史人物": 1}, "unknown": 0}, {"m": "2025-04", "n": 0, "a": 0, "t": 0, "repeat": 0, "top": 0, "topics": {}, "unknown": 0}, {"m": "2025-05", "n": 1, "a": 1, "t": 1, "repeat": 0, "top": 1, "topics": {"MBTI人格": 1}, "unknown": 0}, {"m": "2025-06", "n": 1, "a": 1, "t": 1, "repeat": 0, "top": 1, "topics": {"MBTI人格": 1}, "unknown": 0}, {"m": "2025-07", "n": 1, "a": 1, "t": 1, "repeat": 0, "top": 1, "topics": {"情绪量表与自评": 1}, "unknown": 0}, {"m": "2025-08", "n": 4, "a": 4, "t": 1, "repeat": 0, "top": 1, "topics": {"情绪量表与自评": 2}, "unknown": 2}, {"m": "2025-09", "n": 1, "a": 1, "t": 1, "repeat": 0, "top": 1, "topics": {"情绪量表与自评": 1}, "unknown": 0}, {"m": "2025-10", "n": 11, "a": 6, "t": 5, "repeat": 2, "top": 4, "topics": {"天赋职业": 4, "恋爱占有欲": 2, "情绪量表与自评": 1, "MBTI人格": 1, "恋爱人格与依恋": 1}, "unknown": 2}, {"m": "2025-11", "n": 98, "a": 9, "t": 7, "repeat": 2, "top": 87, "topics": {"天赋职业": 57, "动物原型": 15, "精神需求": 14, "情绪量表与自评": 11, "MBTI人格": 6, "恋爱占有欲": 5, "年上年下": 2}, "unknown": 5}, {"m": "2025-12", "n": 273, "a": 7, "t": 9, "repeat": 3, "top": 261, "topics": {"天赋职业": 180, "动物原型": 24, "精神需求": 21, "年上年下": 14, "情绪量表与自评": 14, "恋爱占有欲": 8, "心理年龄": 4, "黑暗人格": 3, "MBTI人格": 2}, "unknown": 10}, {"m": "2026-01", "n": 48, "a": 6, "t": 4, "repeat": 2, "top": 42, "topics": {"年上年下": 21, "天赋职业": 17, "情绪量表与自评": 7, "恋爱占有欲": 1}, "unknown": 2}, {"m": "2026-02", "n": 55, "a": 5, "t": 9, "repeat": 1, "top": 51, "topics": {"黑暗人格": 22, "年上年下": 15, "天赋职业": 8, "动物原型": 5, "城市匹配": 2, "恋爱人格与依恋": 1, "穿搭与审美风格": 1, "MBTI人格": 1, "情绪量表与自评": 1}, "unknown": 2}, {"m": "2026-03", "n": 40, "a": 10, "t": 6, "repeat": 2, "top": 23, "topics": {"黑暗人格": 16, "城市匹配": 8, "年上年下": 7, "天赋职业": 4, "好运与隐藏buff": 1, "情绪量表与自评": 1}, "unknown": 4}, {"m": "2026-04", "n": 2, "a": 2, "t": 2, "repeat": 0, "top": 1, "topics": {"MBTI人格": 1, "黑暗人格": 1}, "unknown": 0}, {"m": "2026-05", "n": 3, "a": 3, "t": 3, "repeat": 0, "top": 1, "topics": {"天赋职业": 1, "MBTI人格": 1, "历史人物": 1}, "unknown": 0}, {"m": "2026-06", "n": 0, "a": 0, "t": 0, "repeat": 0, "top": 0, "topics": {}, "unknown": 0}, {"m": "2026-07", "n": 132, "a": 4, "t": 11, "repeat": 4, "top": 79, "topics": {"城市匹配": 80, "黑暗人格": 29, "MBTI人格": 8, "历史人物": 5, "恋爱占有欲": 3, "文学影视动漫角色": 3, "年上年下": 2, "情绪量表与自评": 1, "天赋职业": 1, "七宗罪七美德": 1, "心理年龄": 1}, "unknown": 2}, {"m": "2026-08", "n": 45, "a": 5, "t": 11, "repeat": 2, "top": 25, "topics": {"黑暗人格": 20, "七宗罪七美德": 11, "MBTI人格": 5, "城市匹配": 3, "历史人物": 3, "SBTI人格": 1, "文学影视动漫角色": 1, "修仙与灵根": 1, "心理年龄": 1, "女性魅力原型": 1, "情绪量表与自评": 1}, "unknown": 3}, {"m": "2026-09", "n": 109, "a": 10, "t": 10, "repeat": 4, "top": 80, "topics": {"动物原型": 44, "历史人物": 40, "MBTI人格": 8, "天赋职业": 6, "黑暗人格": 4, "城市匹配": 2, "七宗罪七美德": 2, "情绪量表与自评": 1, "恋爱占有欲": 1, "情欲偏好与性取向": 1}, "unknown": 6}, {"m": "2026-10", "n": 104, "a": 26, "t": 11, "repeat": 10, "top": 37, "topics": {"动物原型": 53, "历史人物": 17, "天赋职业": 12, "MBTI人格": 6, "情绪量表与自评": 5, "城市匹配": 3, "黑暗人格": 2, "七宗罪七美德": 2, "穿搭与审美风格": 2, "SBTI人格": 1, "年上年下": 1}, "unknown": 11}, {"m": "2026-11", "n": 312, "a": 25, "t": 12, "repeat": 15, "top": 86, "topics": {"历史人物": 133, "城市匹配": 29, "情绪量表与自评": 23, "MBTI人格": 22, "天赋职业": 17, "穿搭与审美风格": 16, "黑暗人格": 3, "七宗罪七美德": 3, "恋爱人格与依恋": 2, "暗恋": 1, "社会化成熟度": 1, "情欲偏好与性取向": 1}, "unknown": 73}, {"m": "2026-12", "n": 332, "a": 51, "t": 20, "repeat": 31, "top": 58, "topics": {"城市匹配": 85, "历史人物": 79, "天赋职业": 36, "MBTI人格": 34, "情绪量表与自评": 16, "七宗罪七美德": 9, "十二系恋爱人设": 8, "恋爱人格与依恋": 8, "好运与隐藏buff": 5, "穿搭与审美风格": 4, "ABO属性": 2, "文学影视动漫角色": 2, "心动与吸引类型": 1, "MBTI心智阶位": 1, "价值观主义": 1, "黑暗人格": 1, "动物原型": 1, "暗恋": 1, "恋爱占有欲": 1, "情欲偏好与性取向": 1}, "unknown": 53}];
+const get=id=>document.getElementById(id),graph=get('graph'),select=get('topic');
+let selected=9;
+const themes=Array.from(new Set(hist.flatMap(r=>Object.keys(r.topics))));
+themes.sort((a,b)=>hist.reduce((sum,r)=>sum+(r.topics[b]||0)-(r.topics[a]||0),0));
+themes.forEach(name=>select.add(new Option(name,name)));
+function choose(i){
+ selected=i;
+ const r=hist[i],t=select.value;
+ Array.from(graph.querySelectorAll('button')).forEach((b,j)=>{
+ b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',i===j?'true':'false')});
+ const box=get('month');box.replaceChildren();
+ const head=document.createElement('b'),body=document.createElement('div');
+ head.textContent=r.m+(r.n?'　'+r.n+' 篇相关帖　'+r.a+' 位作者　'+r.t+' 个主题':'　缺少收录记录');
+ if(r.n){
+ const text=Object.entries(r.topics).map(([k,v])=>k+' '+v).join('　·　');
+ body.textContent=(t?t+' '+(r.topics[t]||0)+' 篇　｜　':'')+text+(r.unknown?'　·　主题未明 '+r.unknown:'');
+ }else body.textContent='无法推断该月实际发帖量。';
+ box.append(head,body)
+}
+function draw(){
+ graph.replaceChildren();const t=select.value;
+ const axis=document.createElement('div');axis.className='axis';
+ axis.innerHTML='<small>年份</small><span>'+(t?'所选主题帖':'发帖量')+'</span><span>作者数</span><span>主题数</span><small>月份</small>';graph.append(axis);
+ const vals=hist.map(r=>[t?r.topics[t]||0:r.n,r.a,r.t]);
+ const max=[0,1,2].map(j=>Math.max(1,...vals.map(v=>v[j])));
+ get('charttitle').textContent=t?'首行显示「'+t+'」帖数，下两行保留全部主题':'每月收录的相关笔记、作者与主题';
+ hist.forEach((r,i)=>{
+ const b=document.createElement('button'),year=r.m.slice(0,4),mo=r.m.slice(-2);
+ b.className='col'+(mo==='01'?' y':'')+(i>=19?' new':'');
+ b.setAttribute('aria-label',r.m+(r.n?'，'+vals[i][0]+'篇，全部作者'+r.a+'，全部主题'+r.t:'，未取得'));
+ b.innerHTML='<span>'+(!i||mo==='01'?year:'')+'</span>'+vals[i].map((v,j)=>'<div class="cell"><strong>'+(r.n?v:'缺')+'</strong><i style="height:'+(v?Math.max(3,v/max[j]*[98,57,57][j]):0)+'px"></i></div>').join('')+'<span>'+mo+'</span>';
+ b.onclick=()=>choose(i);graph.append(b)
+ });
+ choose(selected)
+}
+select.onchange=draw;draw();
+const frame=get('frame');if(frame.scrollWidth>frame.clientWidth)frame.scrollLeft=graph.children[selected+1].offsetLeft-frame.clientWidth/2;
+</script></body></html>
